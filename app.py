@@ -1,19 +1,17 @@
-import random
 import streamlit as st
 import pandas as pd
 
-st.title("Texas Map Checker")
-st.write("Is a map unusually good for one party? We compare it with computer-drawn maps.")
-st.warning("TEST VERSION: all numbers below are made up.")
+st.title("Texas Map Checker 🔍")
+st.write("Did the way the lines were drawn help one side? "
+         "We compare the real map with 5,000 computer-drawn maps.")
 
-random.seed(1)
-simulated = [round(random.gauss(22, 2)) for _ in range(2000)]
-current = 28
+data = pd.DataFrame(
+    {"Democratic seats (out of 38)": [17.0, 13.7]},
+    index=["Typical computer map", "Texas 2021 map"],
+)
+st.bar_chart(data)
 
-counts = pd.Series(simulated).value_counts().sort_index()
-st.subheader("Seats won by Party A (out of 38) in 2,000 computer maps")
-st.bar_chart(counts)
-
-share = sum(s < current for s in simulated) / len(simulated)
-st.metric("Party A seats on the map being checked", current)
-st.write(f"This map gives Party A more seats than {share:.0%} of the computer maps.")
+st.error("The 2021 map was expected to give Democrats fewer seats "
+         "than any of the computer maps did. That's a red flag.")
+st.caption("Source: ALARM Project 50-State Simulations. "
+           "This is the 2021 map, which Texas replaced in 2025.")
